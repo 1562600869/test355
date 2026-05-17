@@ -1,0 +1,792 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    background: linear-gradient(135deg, #f5f5dc 0%, #e8e4c9 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    color: #fff;
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: #fff;
+    color: #8b4513;
+    font-weight: bold;
+}
+
+main {
+    padding: 30px 0;
+    min-height: calc(100vh - 250px);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-bar select,
+.filter-bar input {
+    padding: 10px 15px;
+    border: 2px solid #d2b48c;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fffaf0;
+    font-family: inherit;
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-bar input {
+    flex: 2;
+}
+
+.poems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.poem-card {
+    background: #fffaf0;
+    border: 2px solid #d2b48c;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.poem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: #8b4513;
+}
+
+.poem-card h3 {
+    color: #8b4513;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.poem-card .poem-meta {
+    color: #a0522d;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.poem-card .poem-preview {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.poem-card .favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.poem-card .favorite-btn:hover,
+.poem-card .favorite-btn.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.poems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.poem-card {
+    background: #fffaf0;
+    border: 2px solid #d2b48c;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.poem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: #8b4513;
+}
+
+.poem-card h3 {
+    color: #8b4513;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.poem-card .poem-meta {
+    color: #a0522d;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.poem-card .poem-preview {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.poem-card .favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.poem-card .favorite-btn:hover,
+.poem-card .favorite-btn.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fffaf0;
+    margin: 5% auto;
+    padding: 30px;
+    border: 3px solid #8b4513;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+    color: #8b4513;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+.close:hover {
+    color: #a0522d;
+}
+
+.modal-content h2 {
+    color: #8b4513;
+    margin-bottom: 10px;
+    padding-right: 40px;
+}
+
+.modal-content .poem-meta {
+    color: #a0522d;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.modal-content .poem-content {
+    font-size: 1.2rem;
+    line-height: 2.2;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #fff8dc;
+    border-radius: 10px;
+    border-left: 4px solid #8b4513;
+}
+
+.modal-content .poem-section {
+    margin-bottom: 20px;
+}
+
+.modal-content .poem-section h4 {
+    color: #8b4513;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.modal-content .poem-section p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.modal-content .note-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #d2b48c;
+}
+
+.modal-content .note-section textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px solid #d2b48c;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    background: #fffaf0;
+}
+
+.modal-content .note-section button {
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.practice-container,
+.create-container,
+.couplet-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.practice-container h2,
+.create-container h2,
+.couplet-container h2 {
+    color: #8b4513;
+    margin-bottom: 10px;
+}
+
+.hint {
+    color: #888;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.practice-area {
+    margin-top: 20px;
+}
+
+.blank-practice {
+    background: #fff8dc;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    line-height: 2.2;
+    font-size: 1.2rem;
+}
+
+.blank {
+    display: inline-block;
+    min-width: 60px;
+    border-bottom: 2px solid #8b4513;
+    margin: 0 5px;
+    text-align: center;
+    color: #8b4513;
+    font-weight: bold;
+}
+
+.blank-input {
+    display: inline-block;
+    width: 60px;
+    border: none;
+    border-bottom: 2px solid #8b4513;
+    background: transparent;
+    text-align: center;
+    font-size: 1.2rem;
+    font-family: inherit;
+    color: #8b4513;
+    outline: none;
+}
+
+.blank-input:focus {
+    border-bottom-color: #a0522d;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.blank.correct {
+    color: #228b22;
+    border-bottom-color: #228b22;
+}
+
+.blank.incorrect {
+    color: #dc143c;
+    border-bottom-color: #dc143c;
+}
+
+.practice-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f0fff0;
+    border: 1px solid #90ee90;
+}
+
+.practice-result.error {
+    background: #fff0f0;
+    border-color: #f08080;
+}
+
+#create-input {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    border: 2px solid #d2b48c;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    line-height: 2;
+    resize: vertical;
+    background: #fffaf0;
+    margin-bottom: 15px;
+}
+
+#create-input:focus {
+    outline: none;
+    border-color: #8b4513;
+}
+
+.pingze-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff8dc;
+    border-radius: 10px;
+    line-height: 2.5;
+    font-size: 1.3rem;
+}
+
+.pingze-char {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 0 2px;
+    border-radius: 4px;
+    position: relative;
+    cursor: help;
+}
+
+.pingze-ping {
+    background: #90ee90;
+    color: #006400;
+}
+
+.pingze-ze {
+    background: #f08080;
+    color: #8b0000;
+}
+
+.pingze-unknown {
+    background: #d3d3d3;
+    color: #666;
+}
+
+.pingze-char::after {
+    content: attr(data-pinyin);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.pingze-char:hover::after {
+    opacity: 1;
+}
+
+.couplet-display {
+    background: #fff8dc;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    line-height: 2.5;
+}
+
+.couplet-line {
+    margin-bottom: 10px;
+}
+
+.couplet-line .label {
+    color: #8b4513;
+    font-weight: bold;
+}
+
+.couplet-text {
+    color: #333;
+    letter-spacing: 4px;
+}
+
+.couplet-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #d2b48c;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1.3rem;
+    background: #fffaf0;
+    margin-bottom: 15px;
+    letter-spacing: 4px;
+}
+
+.couplet-input:focus {
+    outline: none;
+    border-color: #8b4513;
+}
+
+.couplet-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f0fff0;
+    border: 1px solid #90ee90;
+}
+
+.couplet-result.error {
+    background: #fff0f0;
+    border-color: #f08080;
+}
+
+.poets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.poet-card {
+    background: linear-gradient(135deg, #fff8dc 0%, #faebd7 100%);
+    border: 2px solid #d2b48c;
+    border-radius: 12px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.poet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: #8b4513;
+}
+
+.poet-card .poet-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+}
+
+.poet-card h3 {
+    color: #8b4513;
+    margin-bottom: 5px;
+    font-size: 1.4rem;
+}
+
+.poet-card .poet-dynasty {
+    color: #a0522d;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.poet-card .poet-title {
+    display: inline-block;
+    background: #8b4513;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+.back-btn {
+    background: none;
+    border: 2px solid #8b4513;
+    color: #8b4513;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #8b4513;
+    color: #fff;
+}
+
+.poet-detail {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.poet-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #d2b48c;
+}
+
+.poet-detail-avatar {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.poet-detail-info h2 {
+    color: #8b4513;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.poet-detail-info .poet-lifespan {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.poet-detail-info .poet-titles {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.poet-detail-info .poet-title-tag {
+    background: #8b4513;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+.poet-bio {
+    line-height: 2;
+    color: #555;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #fffaf0;
+    border-radius: 10px;
+}
+
+.poet-works h3 {
+    color: #8b4513;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.poet-works-list {
+    list-style: none;
+}
+
+.poet-works-list li {
+    padding: 12px 15px;
+    background: #fff8dc;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid #d2b48c;
+}
+
+.poet-works-list li:hover {
+    background: #faebd7;
+    border-left-color: #8b4513;
+}
+
+footer {
+    background: #8b4513;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+footer p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .poems-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 10% auto;
+    }
+
+    .poet-detail-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .couplet-display {
+        font-size: 1.2rem;
+    }
+
+    .couplet-input {
+        font-size: 1.1rem;
+    }
+}

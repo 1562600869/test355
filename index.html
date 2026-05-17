@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词学习与创作平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📜 诗词学习与创作平台</h1>
+            <nav>
+                <button class="nav-btn active" data-tab="library">诗词库</button>
+                <button class="nav-btn" data-tab="practice">学习练习</button>
+                <button class="nav-btn" data-tab="create">创作工具</button>
+                <button class="nav-btn" data-tab="couplet">对联游戏</button>
+                <button class="nav-btn" data-tab="favorites">我的收藏</button>
+                <button class="nav-btn" data-tab="poets">诗人档案</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="library" class="tab-content active">
+            <div class="filter-bar">
+                <select id="filter-dynasty">
+                    <option value="">所有朝代</option>
+                    <option value="唐">唐代</option>
+                    <option value="宋">宋代</option>
+                    <option value="明">明代</option>
+                    <option value="清">清代</option>
+                </select>
+                <select id="filter-author">
+                    <option value="">所有诗人</option>
+                </select>
+                <select id="filter-theme">
+                    <option value="">所有题材</option>
+                    <option value="思乡">思乡</option>
+                    <option value="写景">写景</option>
+                    <option value="送别">送别</option>
+                    <option value="爱国">爱国</option>
+                    <option value="爱情">爱情</option>
+                    <option value="春天">春天</option>
+                    <option value="秋天">秋天</option>
+                    <option value="咏物">咏物</option>
+                    <option value="哲理">哲理</option>
+                </select>
+                <input type="text" id="search-input" placeholder="搜索诗词标题、作者...">
+            </div>
+            <div id="poems-grid" class="poems-grid"></div>
+        </section>
+
+        <section id="practice" class="tab-content">
+            <div class="practice-container">
+                <button id="random-poem-btn" class="primary-btn">随机一首诗词</button>
+                <div id="practice-poem" class="poem-card"></div>
+                <div id="practice-area" class="practice-area"></div>
+            </div>
+        </section>
+
+        <section id="create" class="tab-content">
+            <div class="create-container">
+                <h2>诗词创作工具</h2>
+                <p class="hint">输入诗词内容，系统将自动检查平仄（平声标记为绿色，仄声标记为红色，未知为灰色）</p>
+                <textarea id="create-input" placeholder="在此输入您的诗词作品..."></textarea>
+                <button id="check-pingze-btn" class="primary-btn">检查平仄</button>
+                <div id="pingze-result" class="pingze-result"></div>
+            </div>
+        </section>
+
+        <section id="couplet" class="tab-content">
+            <div class="couplet-container">
+                <h2>对联游戏</h2>
+                <p class="hint">系统自动生成上联，请您对出下联</p>
+                <button id="generate-couplet-btn" class="primary-btn">生成上联</button>
+                <div class="couplet-display">
+                    <div class="couplet-line">
+                        <span class="label">上联：</span>
+                        <span id="upper-couplet" class="couplet-text"></span>
+                    </div>
+                </div>
+                <input type="text" id="lower-couplet-input" placeholder="请输入下联..." class="couplet-input">
+                <button id="check-couplet-btn" class="primary-btn">检查对联</button>
+                <div id="couplet-result" class="couplet-result"></div>
+            </div>
+        </section>
+
+        <section id="favorites" class="tab-content">
+            <h2>我的收藏</h2>
+            <div id="favorites-grid" class="poems-grid"></div>
+        </section>
+
+        <section id="poets" class="tab-content">
+            <h2>诗人档案</h2>
+            <div id="poets-grid" class="poets-grid"></div>
+        </section>
+
+        <section id="poet-detail" class="tab-content">
+            <button id="back-to-poets" class="back-btn">← 返回诗人列表</button>
+            <div id="poet-detail-content"></div>
+        </section>
+    </main>
+
+    <div id="poem-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-poem-content"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 诗词学习与创作平台 | 传承中华经典文化</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
